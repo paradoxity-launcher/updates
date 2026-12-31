@@ -24,7 +24,7 @@ ul { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(2
 ul li { background: var(--plate); border: 1px solid transparent; display: flex; flex-direction: column; padding: 14px; }
 ul li:target { border-color: #fff; }
 ul .cover { aspect-ratio: 2 / 3; background: var(--line); margin-bottom: 14px; object-fit: contain; width: 100%; }
-ul .none { display: grid; font-size: 22px; font-weight: 600; margin-top: 0; padding: 16px; place-items: center; text-align: center; }
+ul .none { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--light, var(--line)) 46%, #0b0c0e), #0b0c0e 85%); display: grid; font-size: 22px; font-weight: 600; margin-top: 0; padding: 16px; place-items: end start; text-align: left; }
 h3 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
 ul p { color: var(--dim); font-size: 15px; line-height: 1.4; margin: 0 0 12px; }
 ul div { display: flex; flex-wrap: wrap; font-size: 15px; gap: 14px; margin-top: auto; }

@@ -5,12 +5,30 @@ const make = (tag, text, more = {}) => Object.assign(document.createElement(tag)
 const web = url => typeof url === 'string' && url.startsWith('https://');
 const from = (game, path) => (web(game.at?.[0]) ? game.at[0] : '') + path;
 
+/** Its picture, or its name in light of its own colour. */
+function cover(game) {
+  const path = game.art?.cover?.path;
+  if (path) return make('img', '', { className: 'cover', src: from(game, path), alt: '', loading: 'lazy' });
+  const plain = make('div', game.title, { className: 'cover none' });
+  if (/^#[0-9a-f]{6}$/i.test(game.colour ?? '')) plain.style.setProperty('--light', game.colour);
+  return plain;
+}
+
+/** What a player has to have before it runs. */
+const needs = game => game.disc ? 'Needs your own disc image' : game.copy ? `Needs your own ${game.copy} from a PC` : '';
+
+/** Only announced: nothing to load yet. */
+function later(game) {
+  const box = make('li', '', { id: game.id });
+  box.append(cover(game), make('h3', game.title), make('p', 'Coming soon'));
+  if (game.notes) box.append(make('p', game.notes));
+  return box;
+}
+
 function card(game) {
   const box = make('li', '', { id: game.id });
-  const cover = game.art?.cover?.path;
-  box.append(cover ? make('img', '', { className: 'cover', src: from(game, cover), alt: '', loading: 'lazy' }) : make('div', game.title, { className: 'cover none' }));
-  box.append(make('h3', game.title));
-  box.append(make('p', [game.version, size(game.size), game.copy || game.disc ? 'needs your own copy' : ''].filter(Boolean).join(' · ')));
+  box.append(cover(game), make('h3', game.title), make('p', [game.version, size(game.size)].filter(Boolean).join(' · ')));
+  if (needs(game)) box.append(make('p', needs(game)));
   const links = make('div', '');
   for (const l of game.links ?? []) if (web(l.url)) links.append(make('a', l.title, { href: l.url }));
   links.append(make('a', 'File', { href: from(game, game.pack), download: '' }));
@@ -34,8 +52,9 @@ try {
     $('file').hidden = true;
   }
   const games = list.games.filter(g => g.kind === 'game' || !g.kind).sort((a, b) => a.title.localeCompare(b.title));
-  if (games.length) {
-    $('list').append(...games.map(card));
+  const soon = (list.soon ?? []).filter(s => s.id && s.title);
+  if (games.length || soon.length) {
+    $('list').append(...games.map(card), ...soon.map(later));
     $('games').hidden = false;
   }
   const packer = list.things?.find(t => t.id === 'packer' && web(t.url));
