@@ -2,8 +2,6 @@
 
 <p align="center"><a href="https://paradoxity-launcher.github.io/updates/"><b>Get the launcher</b></a></p>
 
-<p align="center"><sub>The first version is on its way. It will be on that page the moment it is out.</sub></p>
-
 
 This project is a web page and a folder of files. The launcher asks it one question: is there something new?
 
