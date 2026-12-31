@@ -15,7 +15,7 @@ This project is a web page and a folder of files. The launcher asks it one quest
 
 ## Is it ours?
 
-We give the launcher out in one place, the page above. Whoever has the file from somewhere else can compare who signed it:
+We give the launcher out in two places, the page above and the [releases of its project](https://github.com/paradoxity-launcher/launcher/releases). It is the same file. Whoever has it from somewhere else can compare who signed it:
 
 ```
 apksigner verify --print-certs paradox.apk
