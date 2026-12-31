@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Paradoxity: get the launcher</title>
+<meta name="description" content="A launcher for native game ports on Android handhelds, phones and televisions.">
+<meta property="og:title" content="Paradoxity">
+<meta property="og:description" content="One game is the whole screen, in its own look.">
+<meta property="og:image" content="https://paradoxity-launcher.github.io/updates/art/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="art/icon.svg">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <img class="name" src="art/name.svg" alt="Paradoxity" width="420" height="82">
+  <h1>One game is the whole screen.</h1>
+  <p class="lead">A launcher for native game ports on Android handhelds, phones and televisions. It wears the look of the game in front, and you never put the controller down.</p>
+  <p class="get"><a id="get" class="button" href="https://github.com/paradoxity-launcher/launcher">Get the launcher</a> <span id="about" role="status">Reading the list…</span></p>
+  <p class="dim">For Android 9 or newer on a 64-bit ARM device. Free, without ads, without an account at another company.</p>
+</header>
+<main>
+  <img class="screen" src="art/home.webp" alt="The launcher, dressed as the game in front" width="1280" height="720">
+
+  <section id="games" hidden>
+    <h2>Games</h2>
+    <p>You get them inside the launcher, where they also stay up to date. Some need your own copy of the original.</p>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>Install it</h2>
+    <ol>
+      <li><b>Open the file you loaded.</b> Android asks whether your browser may install apps. Allow it once.</li>
+      <li><b>Start Paradox and allow it to see its games.</b> Android asks once, because they lie in a folder of their own.</li>
+      <li><b>Get a game</b> from the list, or bring one of your own.</li>
+    </ol>
+    <p class="dim">After that the launcher updates itself and its games. Friends and the cloud need an @name, and only when you want them: no e-mail and no password. Keep the ID file it gives you, it is your key.</p>
+  </section>
+
+  <section id="packer" hidden>
+    <h2>For your PC: Paradox Packer</h2>
+    <p>Some games are made out of your own copy on a PC. This small program finds it, compares every file, and makes one file for your device. It never changes your copy, and it keeps itself up to date.</p>
+    <p class="get"><a id="packer-get" class="button" href="#">Download for Windows</a> <span id="packer-about"></span></p>
+    <p class="dim">Windows may say that it doesn't know the program yet: <b>More info</b>, then <b>Run anyway</b>.</p>
+  </section>
+
+  <section>
+    <h2>Is it ours?</h2>
+    <p>We give the launcher out here and in the <a href="https://github.com/paradoxity-launcher/launcher/releases">releases of its project</a>, nowhere else. If you got the file from another place, look at who signed it. These are our certificates (SHA-256), for Android 13 and newer, and for Android 9 to 12:</p>
+    <pre>9f94bf84bfb21d38a2f30801160ae61eb4e25d8d935a8efb1ebc282c60a23e4a
+21ba3dc7e7c9278ddcca4ff39660ac4bc203730ad5b15e8d28f1ceda036a8332</pre>
+    <div id="file">
+    <p>The file on this page:</p>
+    <pre id="hash">…</pre>
+    </div>
+    <p class="dim">On a PC with the Android tools, <code>apksigner verify --print-certs file.apk</code> shows the certificates, <code>Get-FileHash file.apk</code> or <code>sha256sum file.apk</code> the other number.</p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/paradoxity-launcher">On GitHub</a>
+  <a href="https://github.com/paradoxity-launcher/launcher/blob/main/docs/PRIVACY.md">Privacy</a>
+  <a href="https://github.com/paradoxity-launcher/launcher/discussions">Questions</a>
+  <a href="https://github.com/paradoxity-launcher/launcher/issues/new/choose">Something is wrong</a>
+</footer>
+<script src="page.js" type="module"></script>
+</body>
+</html>
