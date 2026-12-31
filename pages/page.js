@@ -25,9 +25,12 @@ function later(game) {
   return box;
 }
 
+/** A game whose notes begin with "Alpha." or "Beta." says so on its card. */
+const early = game => /^(alpha|beta)\b/i.exec(game.notes ?? '')?.[0] ?? '';
+
 function card(game) {
   const box = make('li', '', { id: game.id });
-  box.append(cover(game), make('h3', game.title), make('p', [game.version, size(game.size)].filter(Boolean).join(' · ')));
+  box.append(cover(game), make('h3', game.title), make('p', [early(game), game.version, size(game.size)].filter(Boolean).join(' · ')));
   if (needs(game)) box.append(make('p', needs(game)));
   const links = make('div', '');
   for (const l of game.links ?? []) if (web(l.url)) links.append(make('a', l.title, { href: l.url }));
